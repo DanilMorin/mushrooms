@@ -10,7 +10,7 @@ qualityHeaderMenu.querySelector('a[href="#certificates"]').addEventListener('cli
     qualityMenuButton.setAttribute('aria-expanded', 'false');
 });
 
-for (const button of qualityHeaderMenu.querySelectorAll('[data-quality-dialog]')) {
+for (const button of document.querySelectorAll('[data-quality-dialog]')) {
     button.addEventListener('click', () => {
         document.getElementById(button.dataset.qualityDialog).showModal();
     });
@@ -32,7 +32,7 @@ document.addEventListener('keydown', (event) => {
 const qualitySlider = document.querySelector('#quality-slider');
 const qualitySlides = [...qualitySlider.querySelectorAll('.quality-slider__slide')];
 
-if (typeof window.Swiper === 'function') {
+if (!matchMedia('(pointer: coarse)').matches && typeof window.Swiper === 'function') {
     qualitySlider.classList.add('quality-slider--ready');
     const swiper = new window.Swiper(qualitySlider, {
         wrapperClass: 'quality-slider__track',
